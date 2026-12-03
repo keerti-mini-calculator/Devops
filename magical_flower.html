@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Magical Rose ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: radial-gradient(circle, #38102f, #100018, #000);
+    font-family: cursive;
+    color: white;
+}
+
+/* Magical glow */
+.glow {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    background: #ff1744;
+    filter: blur(110px);
+    opacity: 0.3;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: 0.2; transform: scale(0.8); }
+    to { opacity: 0.6; transform: scale(1.3); }
+}
+
+/* Rose */
+.rose {
+    position: relative;
+    width: 200px;
+    height: 300px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    50% { transform: translateY(-15px); }
+}
+
+/* Rose petals */
+.petals {
+    position: absolute;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 160px;
+}
+
+.petal {
+    position: absolute;
+    width: 85px;
+    height: 110px;
+    background: linear-gradient(135deg, #ff8aa8, #e6003c, #75001e);
+    border-radius: 80% 20% 60% 40%;
+    top: 25px;
+    left: 38px;
+    transform-origin: bottom center;
+    box-shadow: 0 0 18px #ff1744;
+    opacity: 0;
+    animation: bloom 2s ease-out forwards;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg) scale(0.8); animation-delay: 0.2s; }
+.petal:nth-child(2) { transform: rotate(60deg) scale(0.9); animation-delay: 0.5s; }
+.petal:nth-child(3) { transform: rotate(120deg) scale(0.9); animation-delay: 0.8s; }
+.petal:nth-child(4) { transform: rotate(180deg) scale(0.9); animation-delay: 1.1s; }
+.petal:nth-child(5) { transform: rotate(240deg) scale(0.9); animation-delay: 1.4s; }
+.petal:nth-child(6) { transform: rotate(300deg) scale(0.9); animation-delay: 1.7s; }
+
+@keyframes bloom {
+    from {
+        opacity: 0;
+        scale: 0.1;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+/* Rose center */
+.center {
+    position: absolute;
+    width: 55px;
+    height: 65px;
+    background: radial-gradient(circle, #ffb3c6, #c90035, #690018);
+    border-radius: 50%;
+    top: 65px;
+    left: 52px;
+    z-index: 5;
+    box-shadow: 0 0 20px #ff416c;
+}
+
+/* Stem */
+.stem {
+    position: absolute;
+    height: 150px;
+    width: 8px;
+    background: linear-gradient(to right, #075b25, #5cff78, #075b25);
+    top: 155px;
+    left: 96px;
+    border-radius: 10px;
+}
+
+/* Leaves */
+.leaf {
+    position: absolute;
+    width: 55px;
+    height: 28px;
+    background: linear-gradient(45deg, #075b25, #49e878);
+    border-radius: 100% 0 100% 0;
+}
+
+.leaf.left {
+    top: 205px;
+    left: 42px;
+    transform: rotate(15deg);
+}
+
+.leaf.right {
+    top: 235px;
+    left: 100px;
+    transform: rotate(180deg);
+}
+
+/* Text */
+h1 {
+    color: #ff9bbd;
+    text-shadow: 0 0 15px #ff1744, 0 0 30px pink;
+    margin-top: 10px;
+    animation: textGlow 2s infinite alternate;
+    text-align: center;
+}
+
+p {
+    color: #ffd6e5;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+@keyframes textGlow {
+    to { text-shadow: 0 0 30px #ff1493; }
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #ff4d88;
+    font-size: 25px;
+    animation: heartFloat 7s linear infinite;
+    text-shadow: 0 0 15px hotpink;
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="rose">
+    <div class="petals">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="center"></div>
+    </div>
+
+    <div class="stem"></div>
+    <div class="leaf left"></div>
+    <div class="leaf right"></div>
+</div>
+
+<h1>For My Love ❤️</h1>
+
+<p>
+    Every flower has its beauty,<br>
+    but you are my favourite forever. 🌹<br>
+    You make my world magical! ❤️
+</p>
+
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💕";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
